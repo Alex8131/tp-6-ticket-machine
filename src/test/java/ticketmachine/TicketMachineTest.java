@@ -32,5 +32,53 @@ class TicketMachineTest {
 		// THEN La balance est mise à jour, les montants sont correctement additionnés
 		assertEquals(10 + 20, machine.getBalance(), "La balance n'est pas correctement mise à jour");
 	}
+	@Test
+	void montantInsuffisant(){
+		TicketMachine machine = new TicketMachine(500);
+		machine.insertMoney(300);
+
+
+		boolean imprime = machine.printTicket();
+
+
+		assertFalse(imprime);
+	}
+	@Test
+	void montantSuffisant(){
+		TicketMachine machine = new TicketMachine(300);
+		machine.insertMoney(500);
+
+
+		boolean imprime = machine.printTicket();
+
+
+		assertTrue(imprime);
+	}
+	@Test
+	void balanceChangeAfterPaying(){
+		TicketMachine machine = new TicketMachine(300);
+		machine.insertMoney(500);
+		machine.printTicket();
+		assertEquals(500-300,machine.getBalance());
+	}
+	@Test
+	void montantCollecte_pasMisAJourAvantImpression() {
+		TicketMachine machine = new TicketMachine(500);
+
+		machine.insertMoney(300);
+		assertEquals(0, machine.getTotal());
+
+		assertFalse(machine.printTicket());
+		assertEquals(0, machine.getTotal());
+	}
+
+	@Test
+	void montantCollecte_misAJourLorsDeLImpression() {
+		TicketMachine machine = new TicketMachine(500);
+		machine.insertMoney(500);
+
+		assertTrue(machine.printTicket());
+		assertEquals(500, machine.getTotal());
+	}
 
 }
