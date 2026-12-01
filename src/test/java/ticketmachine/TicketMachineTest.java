@@ -80,5 +80,21 @@ class TicketMachineTest {
 		assertTrue(machine.printTicket());
 		assertEquals(500, machine.getTotal());
 	}
+	@Test
+	void rendCorrectementLaMonnaie(){
+		TicketMachine machine = new TicketMachine(500);
+		machine.insertMoney(300);
+
+		int rendu = machine.refund();
+
+		assertEquals(300, rendu);
+	}
+	@Test
+	void remetBienBalanceAzero(){
+		TicketMachine machine = new TicketMachine(500);
+		machine.insertMoney(300);
+		machine.refund();
+		assertEquals(0,machine.getBalance());
+	}
 
 }
